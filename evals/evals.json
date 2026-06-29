@@ -1,0 +1,48 @@
+{
+  "skill_name": "website-ai-slop-finder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Can you audit https://desigin-with-ai.vercel.app/ for AI slop? I want to know what's making it look AI-generated and a checklist I can give to my dev to fix it.",
+      "expected_output": "A .md file with a slop score, severity-tiered findings (HIGH/MEDIUM/LOW), each with exact location and fix, a Strengths section, and an Agent Fix Checklist with checkbox items. The 01/02/03 section numbers and cream background must appear as findings.",
+      "files": [],
+      "assertions": [
+        "A .md report file is saved to the outputs directory",
+        "Report contains a slop score in the format 'X / 46 patterns triggered'",
+        "At least one HIGH severity finding is present",
+        "Each finding includes the exact location on the page",
+        "Each finding includes a specific fix action",
+        "A Strengths section is present with at least one item",
+        "An Agent Fix Checklist section is present with checkbox items (- [ ])",
+        "The 01/02/03 numbered section markers are identified as a finding",
+        "The cream or off-white background is identified as a finding"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Check stripe.com for AI slop and give me a report.",
+      "expected_output": "A .md report showing a low slop score. Stripe has bespoke typography, specific copy, and a distinctive navy palette — these should appear in the Strengths section. The report should not falsely flag Inter (Stripe uses a custom typeface) or purple gradients (Stripe's palette is navy/white).",
+      "files": [],
+      "assertions": [
+        "A .md report file is saved to the outputs directory",
+        "Slop score is 5 or fewer out of 46",
+        "Strengths section is non-empty",
+        "Report does not list Inter as the font used",
+        "Report does not list a purple-to-blue gradient as a finding"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "hey can you look at https://linear.app and tell me if it's using AI design clichés? also i need something i can paste into cursor to fix any issues",
+      "expected_output": "A .md audit for linear.app with a low-to-moderate slop score. The fix checklist must be specific enough to paste into Cursor without follow-up — each item uses a verb, names the exact element, and says what to change it to.",
+      "files": [],
+      "assertions": [
+        "A .md report file is saved to the outputs directory",
+        "Every checklist item starts with a verb",
+        "Every checklist item names a specific element or copy string",
+        "A 'Do NOT change' section is present with at least one item",
+        "Report summary is prose (2-3 sentences), not a bullet list"
+      ]
+    }
+  ]
+}
